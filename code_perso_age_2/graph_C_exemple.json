@@ -1,0 +1,121 @@
+{
+  "vertices": [
+    {
+      "id": "v0",
+      "type": "c",
+      "age": 0,
+      "bags": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "v1",
+      "type": "c",
+      "age": 0,
+      "bags": [
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "id": "v2",
+      "type": "c",
+      "age": 0,
+      "bags": [
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "v3",
+      "type": "c",
+      "age": 0,
+      "bags": [
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ]
+    },
+    {
+      "id": "v4",
+      "type": "s",
+      "age": 0,
+      "elements": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "v5",
+      "type": "d",
+      "age": 0,
+      "elements": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "v6",
+      "type": "d",
+      "age": 0,
+      "elements": [
+        5,
+        6
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "v0",
+      "target": "v4",
+      "type": "s"
+    },
+    {
+      "source": "v0",
+      "target": "v5",
+      "type": "s"
+    },
+    {
+      "source": "v1",
+      "target": "v5",
+      "type": "d"
+    },
+    {
+      "source": "v2",
+      "target": "v5",
+      "type": "s"
+    },
+    {
+      "source": "v2",
+      "target": "v6",
+      "type": "s"
+    },
+    {
+      "source": "v3",
+      "target": "v6",
+      "type": "d"
+    }
+  ]
+}

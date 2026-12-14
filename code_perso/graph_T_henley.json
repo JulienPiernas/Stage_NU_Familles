@@ -1,0 +1,89 @@
+{
+  "vertices": [
+    {
+      "id": "v0",
+      "type": "s",
+      "elements": [
+        0
+      ]
+    },
+    {
+      "id": "v1",
+      "type": "s",
+      "elements": [
+        1
+      ]
+    },
+    {
+      "id": "v2",
+      "type": "s",
+      "elements": [
+        2
+      ]
+    },
+    {
+      "id": "v3",
+      "type": "s",
+      "elements": [
+        3
+      ]
+    },
+    {
+      "id": "v4",
+      "type": "s",
+      "elements": [
+        4
+      ]
+    },
+    {
+      "id": "v5",
+      "type": "s",
+      "elements": [
+        5
+      ]
+    },
+    {
+      "id": "v6",
+      "type": "s",
+      "elements": [
+        6
+      ]
+    },
+    {
+      "id": "v7",
+      "type": "s",
+      "elements": [
+        7
+      ]
+    },
+    {
+      "id": "v8",
+      "type": "s",
+      "elements": [
+        8
+      ]
+    },
+    {
+      "id": "v9",
+      "type": "s",
+      "elements": [
+        9
+      ]
+    },
+    {
+      "id": "v10",
+      "type": "s",
+      "elements": [
+        10
+      ]
+    },
+    {
+      "id": "v11",
+      "type": "s",
+      "elements": [
+        11
+      ]
+    }
+  ],
+  "edges": []
+}

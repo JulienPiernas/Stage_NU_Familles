@@ -1,0 +1,221 @@
+{
+  "vertices": [
+    {
+      "id": "v0",
+      "type": "t",
+      "age": 1,
+      "bags": [
+        [
+          16
+        ],
+        [
+          19
+        ],
+        [
+          22
+        ]
+      ]
+    },
+    {
+      "id": "v1",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        0
+      ]
+    },
+    {
+      "id": "v2",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        1
+      ]
+    },
+    {
+      "id": "v3",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        2
+      ]
+    },
+    {
+      "id": "v4",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        3
+      ]
+    },
+    {
+      "id": "v5",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        4
+      ]
+    },
+    {
+      "id": "v6",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        5
+      ]
+    },
+    {
+      "id": "v7",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        6
+      ]
+    },
+    {
+      "id": "v8",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        7
+      ]
+    },
+    {
+      "id": "v9",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        8
+      ]
+    },
+    {
+      "id": "v10",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        9
+      ]
+    },
+    {
+      "id": "v11",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        10
+      ]
+    },
+    {
+      "id": "v12",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        11
+      ]
+    },
+    {
+      "id": "v13",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        12
+      ]
+    },
+    {
+      "id": "v14",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        13
+      ]
+    },
+    {
+      "id": "v15",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        14
+      ]
+    },
+    {
+      "id": "v16",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        15
+      ]
+    },
+    {
+      "id": "v17",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        16
+      ]
+    },
+    {
+      "id": "v18",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        17
+      ]
+    },
+    {
+      "id": "v19",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        18
+      ]
+    },
+    {
+      "id": "v20",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        19
+      ]
+    },
+    {
+      "id": "v21",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        20
+      ]
+    },
+    {
+      "id": "v22",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        21
+      ]
+    },
+    {
+      "id": "v23",
+      "type": "s",
+      "age": 1,
+      "elements": [
+        22
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "v0",
+      "target": "v17",
+      "type": "s"
+    },
+    {
+      "source": "v0",
+      "target": "v20",
+      "type": "s"
+    },
+    {
+      "source": "v0",
+      "target": "v23",
+      "type": "s"
+    }
+  ]
+}
