@@ -1,0 +1,222 @@
+{
+  "graph_C_T": {
+    "vertices": [
+      {
+        "id": "v0",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            5
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ],
+          [
+            8
+          ],
+          [
+            9
+          ],
+          [
+            10
+          ],
+          [
+            11
+          ]
+        ]
+      },
+      {
+        "id": "v1",
+        "type": "c",
+        "age": 0,
+        "bags": [
+          [
+            3
+          ],
+          [
+            10
+          ]
+        ]
+      },
+      {
+        "id": "v2",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          0
+        ]
+      },
+      {
+        "id": "v3",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          1
+        ]
+      },
+      {
+        "id": "v4",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          2
+        ]
+      },
+      {
+        "id": "v5",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          3
+        ]
+      },
+      {
+        "id": "v6",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          4
+        ]
+      },
+      {
+        "id": "v7",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          5
+        ]
+      },
+      {
+        "id": "v8",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          6
+        ]
+      },
+      {
+        "id": "v9",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          7
+        ]
+      },
+      {
+        "id": "v10",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          8
+        ]
+      },
+      {
+        "id": "v11",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          9
+        ]
+      },
+      {
+        "id": "v12",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          10
+        ]
+      },
+      {
+        "id": "v13",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          11
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "v0",
+        "target": "v2",
+        "type": "s"
+      },
+      {
+        "source": "v0",
+        "target": "v3",
+        "type": "s"
+      },
+      {
+        "source": "v0",
+        "target": "v4",
+        "type": "s"
+      },
+      {
+        "source": "v0",
+        "target": "v6",
+        "type": "s"
+      },
+      {
+        "source": "v0",
+        "target": "v7",
+        "type": "s"
+      },
+      {
+        "source": "v0",
+        "target": "v8",
+        "type": "s"
+      },
+      {
+        "source": "v0",
+        "target": "v9",
+        "type": "s"
+      },
+      {
+        "source": "v0",
+        "target": "v10",
+        "type": "s"
+      },
+      {
+        "source": "v0",
+        "target": "v11",
+        "type": "s"
+      },
+      {
+        "source": "v0",
+        "target": "v12",
+        "type": "s"
+      },
+      {
+        "source": "v0",
+        "target": "v13",
+        "type": "s"
+      },
+      {
+        "source": "v1",
+        "target": "v5",
+        "type": "s"
+      },
+      {
+        "source": "v1",
+        "target": "v12",
+        "type": "s"
+      }
+    ]
+  }
+}

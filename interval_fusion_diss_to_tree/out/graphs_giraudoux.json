@@ -1,0 +1,586 @@
+{
+  "graph_C_T": {
+    "vertices": [
+      {
+        "id": "v0",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "id": "v1",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            13
+          ],
+          [
+            16
+          ],
+          [
+            17
+          ],
+          [
+            19
+          ]
+        ]
+      },
+      {
+        "id": "v2",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            1,
+            13
+          ],
+          [
+            6
+          ]
+        ]
+      },
+      {
+        "id": "v3",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            5
+          ],
+          [
+            13
+          ]
+        ]
+      },
+      {
+        "id": "v4",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            7
+          ],
+          [
+            13
+          ]
+        ]
+      },
+      {
+        "id": "v5",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            8
+          ],
+          [
+            16
+          ]
+        ]
+      },
+      {
+        "id": "v6",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            9
+          ],
+          [
+            16
+          ]
+        ]
+      },
+      {
+        "id": "v7",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            10
+          ],
+          [
+            13
+          ]
+        ]
+      },
+      {
+        "id": "v8",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            11
+          ],
+          [
+            16
+          ]
+        ]
+      },
+      {
+        "id": "v9",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            12
+          ],
+          [
+            16
+          ]
+        ]
+      },
+      {
+        "id": "v10",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            14
+          ],
+          [
+            16
+          ]
+        ]
+      },
+      {
+        "id": "v11",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            15
+          ],
+          [
+            16
+          ]
+        ]
+      },
+      {
+        "id": "v12",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            16
+          ],
+          [
+            18
+          ]
+        ]
+      },
+      {
+        "id": "v13",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            16,
+            19
+          ],
+          [
+            20
+          ]
+        ]
+      },
+      {
+        "id": "v14",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            16
+          ],
+          [
+            21
+          ]
+        ]
+      },
+      {
+        "id": "v15",
+        "type": "c",
+        "age": null,
+        "bags": [
+          [
+            16
+          ],
+          [
+            22
+          ]
+        ]
+      },
+      {
+        "id": "v16",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          0
+        ]
+      },
+      {
+        "id": "v17",
+        "type": "d",
+        "age": null,
+        "elements": [
+          1,
+          13
+        ]
+      },
+      {
+        "id": "v18",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          2
+        ]
+      },
+      {
+        "id": "v19",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          3
+        ]
+      },
+      {
+        "id": "v20",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          4
+        ]
+      },
+      {
+        "id": "v21",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          5
+        ]
+      },
+      {
+        "id": "v22",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          6
+        ]
+      },
+      {
+        "id": "v23",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          7
+        ]
+      },
+      {
+        "id": "v24",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          8
+        ]
+      },
+      {
+        "id": "v25",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          9
+        ]
+      },
+      {
+        "id": "v26",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          10
+        ]
+      },
+      {
+        "id": "v27",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          11
+        ]
+      },
+      {
+        "id": "v28",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          12
+        ]
+      },
+      {
+        "id": "v29",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          14
+        ]
+      },
+      {
+        "id": "v30",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          15
+        ]
+      },
+      {
+        "id": "v31",
+        "type": "d",
+        "age": null,
+        "elements": [
+          16,
+          19
+        ]
+      },
+      {
+        "id": "v32",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          17
+        ]
+      },
+      {
+        "id": "v33",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          18
+        ]
+      },
+      {
+        "id": "v34",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          20
+        ]
+      },
+      {
+        "id": "v35",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          21
+        ]
+      },
+      {
+        "id": "v36",
+        "type": "s",
+        "age": 0,
+        "elements": [
+          22
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "v0",
+        "target": "v16",
+        "type": "s"
+      },
+      {
+        "source": "v0",
+        "target": "v17",
+        "type": "s"
+      },
+      {
+        "source": "v1",
+        "target": "v17",
+        "type": "d"
+      },
+      {
+        "source": "v1",
+        "target": "v18",
+        "type": "s"
+      },
+      {
+        "source": "v1",
+        "target": "v19",
+        "type": "s"
+      },
+      {
+        "source": "v1",
+        "target": "v20",
+        "type": "s"
+      },
+      {
+        "source": "v1",
+        "target": "v31",
+        "type": "d"
+      },
+      {
+        "source": "v1",
+        "target": "v32",
+        "type": "s"
+      },
+      {
+        "source": "v2",
+        "target": "v17",
+        "type": "s"
+      },
+      {
+        "source": "v2",
+        "target": "v22",
+        "type": "s"
+      },
+      {
+        "source": "v3",
+        "target": "v17",
+        "type": "s"
+      },
+      {
+        "source": "v3",
+        "target": "v21",
+        "type": "s"
+      },
+      {
+        "source": "v4",
+        "target": "v17",
+        "type": "s"
+      },
+      {
+        "source": "v4",
+        "target": "v23",
+        "type": "s"
+      },
+      {
+        "source": "v5",
+        "target": "v24",
+        "type": "s"
+      },
+      {
+        "source": "v5",
+        "target": "v31",
+        "type": "s"
+      },
+      {
+        "source": "v6",
+        "target": "v25",
+        "type": "s"
+      },
+      {
+        "source": "v6",
+        "target": "v31",
+        "type": "s"
+      },
+      {
+        "source": "v7",
+        "target": "v17",
+        "type": "s"
+      },
+      {
+        "source": "v7",
+        "target": "v26",
+        "type": "s"
+      },
+      {
+        "source": "v8",
+        "target": "v27",
+        "type": "s"
+      },
+      {
+        "source": "v8",
+        "target": "v31",
+        "type": "s"
+      },
+      {
+        "source": "v9",
+        "target": "v28",
+        "type": "s"
+      },
+      {
+        "source": "v9",
+        "target": "v31",
+        "type": "s"
+      },
+      {
+        "source": "v10",
+        "target": "v29",
+        "type": "s"
+      },
+      {
+        "source": "v10",
+        "target": "v31",
+        "type": "s"
+      },
+      {
+        "source": "v11",
+        "target": "v30",
+        "type": "s"
+      },
+      {
+        "source": "v11",
+        "target": "v31",
+        "type": "s"
+      },
+      {
+        "source": "v12",
+        "target": "v31",
+        "type": "s"
+      },
+      {
+        "source": "v12",
+        "target": "v33",
+        "type": "s"
+      },
+      {
+        "source": "v13",
+        "target": "v31",
+        "type": "s"
+      },
+      {
+        "source": "v13",
+        "target": "v34",
+        "type": "s"
+      },
+      {
+        "source": "v14",
+        "target": "v31",
+        "type": "s"
+      },
+      {
+        "source": "v14",
+        "target": "v35",
+        "type": "s"
+      },
+      {
+        "source": "v15",
+        "target": "v31",
+        "type": "s"
+      },
+      {
+        "source": "v15",
+        "target": "v36",
+        "type": "s"
+      }
+    ]
+  }
+}
