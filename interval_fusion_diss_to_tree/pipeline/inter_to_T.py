@@ -77,17 +77,17 @@ def part(t, M_inter, minimal_partition=None, M_bag=None):
             if element in remaining:
                 remaining.remove(element)
 
-    add_bag(interval_bag(x, y))
-    add_bag(interval_bag(y, x))
+    first_endpoint_bag = interval_bag(x, y)
+    second_endpoint_bag = interval_bag(y, x)
+    if first_endpoint_bag:
+        add_bag(first_endpoint_bag)
+    if second_endpoint_bag:
+        add_bag(second_endpoint_bag)
 
     while remaining:
         z = remaining[0]
         current_bag = interval_bag(z, x)
-        if z not in current_bag:
-            raise ValueError(
-                f"bag({z}, {x}) does not contain its representative for t={tuple(t)}"
-            )
-        if covered.intersection(current_bag):
+        if z not in current_bag or covered.intersection(current_bag):
             current_bag = interval_bag(z, y)
             if z not in current_bag:
                 raise ValueError(

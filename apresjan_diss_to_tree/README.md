@@ -88,6 +88,24 @@ La matrice complète et symétrique est reconstruite par le programme. Pour
 utiliser un autre jeu de données, placer le fichier dans `in/` et changer
 `matrix_path` dans `main.py`.
 
+## Exemple avec le jeu de données Iris
+
+`main_data.py` applique le même parcours que `main.py` au jeu Iris fourni
+par scikit-learn. Il calcule la matrice de distances euclidiennes à partir des
+mesures, construit le graphe combiné `C_T`, calcule l'âge de ses sommets et
+produit le PDF `out/graph_iris.pdf`.
+Les numéros de classe Iris sont associés aux éléments comme noms dans les
+infobulles.
+
+Depuis `apresjan_diss_to_tree`, lancer :
+
+```powershell
+python .\main_data.py
+```
+
+Le script accepte aussi un chemin de sortie lorsqu'il est appelé depuis Python,
+par exemple `main(Path("out/mon_graphe.pdf"))`.
+
 ## Étapes et fonctions principales
 
 Le chemin Python exécuté par `main.py` est le suivant :
@@ -448,18 +466,12 @@ pour chaque étape i jusqu'à la stabilisation maximale :
 renvoyer indéterminé
 ```
 
-### Algo-âge_des_groupes_et_composantes -> âges_des_sommets :
+### Ages des sommets de groupe
 
-```text
-pour chaque clique C ou groupe T :
-    U <- union des bags de C ou du groupe T
-    âge du sommet <- age((fermetures_transitives), U, n)
-pour chaque composante finale :
-    trier ses hyperarêtes finales par âge de bag croissant
-    ajouter les hyperarêtes dans cet ordre
-    âge de la composante <- premier âge où tous ses éléments sont connexes
-renvoyer les âges des groupes et composantes
-```
+Seuls les sommets de groupe `c` et `t` recoivent un age. Leur age est le
+premier rang ou l?union de leurs bags est reconnue comme module par
+`age(fermetures_transitives, U, n)`. Les composantes `s` et `d` n'ont pas
+d?age dans le rendu ni dans le JSON.
 
 ### Algo-Main(D) -> graph_C_T avec âges :
 
@@ -471,9 +483,8 @@ fermetures_transitives <- fermer chaque B_x par puissances cumulées
 bags_finaux <- bags des cliques et des T_groups de état_final
 âges_des_bags <- find_bag_ages((fermetures_transitives), bags_finaux)
 calculer les âges des unions de bags avec age(...)
-calculer les âges des composantes_C
 construire graph_C_T en reliant cliques et T_groups aux composantes_C
-associer les âges aux sommets de graph_C_T
+associer les ages aux seuls sommets de groupe `c` et `t`
 afficher et exporter uniquement graph_C_T
 renvoyer graph_C_T
 ```

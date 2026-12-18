@@ -10,7 +10,7 @@ sys.path.insert(0, str(PROJECT_DIR))
 sys.path.insert(0, str(PROJECT_DIR / "pipeline"))
 
 from inter_to_cliques import connex, graph_C, hypergraph_from_cliques
-from main import render_graph_C
+from render_graph import render_graph_C
 
 
 def graph_from_go_export(document):

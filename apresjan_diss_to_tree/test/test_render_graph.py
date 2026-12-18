@@ -10,7 +10,6 @@ from main import (
     build_graph_state,
     collect_graph_bags,
     collect_graph_group_unions,
-    component_first_connected_ages,
     export_graphs_json,
     find_bag_ages,
     find_group_module_ages,
@@ -93,7 +92,6 @@ def test_export_graphs_json_keeps_only_joined_graph_and_ages():
     ages = {
         vertex_age_key(clique): 2,
         vertex_age_key(group_t): 3,
-        vertex_age_key(component): 4,
     }
 
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -110,7 +108,7 @@ def test_export_graphs_json_keeps_only_joined_graph_and_ages():
     assert document["graph_C_T"]["vertices"] == [
         {"id": "v0", "type": "c", "age": 2, "bags": [[0, 1], [2]]},
         {"id": "v1", "type": "t", "age": 3, "bags": [[0], [1]]},
-        {"id": "v2", "type": "d", "age": 4, "elements": [0, 2]},
+        {"id": "v2", "type": "d", "elements": [0, 2]},
     ]
     assert graphs["graph_C_T"] == (vertices, edges, ages)
 
@@ -187,7 +185,6 @@ def test_render_graph_C_displays_vertex_age():
     component = ([0, 1], "d")
     ages = {
         vertex_age_key(clique): 2,
-        vertex_age_key(component): 4,
     }
 
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -208,7 +205,7 @@ def test_render_graph_C_displays_vertex_age():
     assert "Âge: 4" in visible_text
 
 
-def test_render_graph_C_displays_indeterminate_age():
+def test_render_graph_C_does_not_display_component_age():
     component = ([0, 1], "d")
 
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -283,37 +280,12 @@ def test_all_final_bags_are_recognized_by_full_closure(filename):
     assert all(0 <= age <= len(names) for age in ages.values())
 
 
-def test_component_age_is_first_stage_all_elements_are_connected():
-    ages = component_first_connected_ages(
-        [[0, 1, 2]],
-        [[0, 1], [1, 2], [0, 2]],
-        {
-            (0, 1): 2,
-            (1, 2): 5,
-            (0, 2): 7,
-        },
-    )
-
-    assert ages == {(0, 1, 2): 5}
-
-
-def test_component_age_is_indeterminate_when_a_final_bag_is_unaged():
-    ages = component_first_connected_ages(
-        [[0, 1]],
-        [[0, 1]],
-        {(0, 1): None},
-    )
-
-    assert ages == {(0, 1): None}
-
-
 def test_group_age_is_the_maximum_bag_age():
     clique = ([[0], [1, 2]], "c")
 
     ages = graph_vertex_ages(
         [clique],
         {(0,): 1, (1, 2): 4},
-        {},
     )
 
     assert ages == {vertex_age_key(clique): 4}
@@ -325,7 +297,6 @@ def test_group_age_is_the_union_module_age(monkeypatch):
     ages = graph_vertex_ages(
         [clique],
         {(0,): 1, (1, 2): 4},
-        {},
         {(0, 1, 2): 6},
     )
 

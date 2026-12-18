@@ -1,0 +1,345 @@
+"""Graph-state construction, rendering, and JSON helpers for interval fusion."""
+
+import json
+from pathlib import Path
+from textwrap import fill
+
+from graphviz import Graph
+
+from diss_to_inter import M_boules, convex
+from inter_to_cliques import Cliques, connex, graph_C_T, hypergraph_from_cliques
+from inter_to_T import T_groups
+from part_to_inter import C_and_T, inter_to_bags
+
+
+def load_dissimilarity_matrix(path):
+    """Load a labeled triangular dissimilarity matrix from a text file."""
+    rows = []
+    for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        fields = line.split()
+        if not fields:
+            continue
+        try:
+            distances = []
+            for value in fields[1:]:
+                try:
+                    distances.append(int(value))
+                except ValueError:
+                    distances.append(float(value))
+        except ValueError as error:
+            raise ValueError(
+                f"Invalid distance on line {line_number} of {path}"
+            ) from error
+        rows.append((fields[0], distances, line_number))
+
+    names = [name for name, _, _ in rows]
+    n = len(rows)
+    lower_triangular = all(len(distances) == i + 1 for i, (_, distances, _) in enumerate(rows))
+    upper_triangular = all(
+        len(distances) == n - i
+        for i, (_, distances, _) in enumerate(rows)
+    )
+    if not lower_triangular and not upper_triangular:
+        for i, (_, distances, line_number) in enumerate(rows):
+            expected = (i + 1, n - i)
+            if len(distances) not in expected:
+                raise ValueError(
+                    f"Expected {expected[0]} (lower) or {expected[1]} "
+                    f"(upper) distances on line {line_number} of {path}"
+                )
+        raise ValueError(
+            f"Rows in {path} must use one consistent triangular orientation"
+        )
+
+    matrix = [[0] * n for _ in range(n)]
+    for i, (name, distances, line_number) in enumerate(rows):
+        if lower_triangular:
+            for j, distance in enumerate(distances):
+                matrix[i][j] = distance
+                matrix[j][i] = distance
+        else:
+            for offset, distance in enumerate(distances):
+                j = i + offset
+                matrix[i][j] = distance
+                matrix[j][i] = distance
+
+    return names, matrix
+
+def build_interval_graph_state(dissimilarities):
+    """Build the joined graph from convexified dissimilarity intervals."""
+    interval_balls = M_boules(dissimilarities)
+    M_inter = convex(interval_balls)
+    M_bag = inter_to_bags(M_inter)
+    element_count = len(M_inter)
+
+    C, T = C_and_T(M_inter=M_inter, M_bag=M_bag)
+    cliques = Cliques(C, M_inter=M_inter, M_bag=M_bag)
+    components_C = connex(
+        hypergraph_from_cliques(range(element_count), cliques)
+    )
+    groups_T = T_groups(T, M_inter=M_inter, M_bag=M_bag)
+    vertices_C_T, edges_C_T = graph_C_T(cliques, groups_T, components_C)
+
+    return {
+        "M_boules": interval_balls,
+        "M_inter": M_inter,
+        "M_bag": M_bag,
+        "C": C,
+        "T": T,
+        "cliques": cliques,
+        "components_C": components_C,
+        "groups_T": groups_T,
+        "vertices_C_T": vertices_C_T,
+        "edges_C_T": edges_C_T,
+    }
+
+def render_graph_C(
+    vertices,
+    edges,
+    output_path,
+    names=None,
+    output_format="svg",
+    group_label="C",
+    group_labels_by_type=False,
+):
+    """Render a typed graph with element indices and optional name tooltips."""
+    graph = Graph(
+        name=f"Giraudoux_graph_{group_label}",
+        strict=False,
+        engine="sfdp",
+        format=output_format,
+    )
+    graph.attr(
+        overlap="prism",
+        splines="curved",
+        concentrate="false",
+        outputorder="edgesfirst",
+        bgcolor="white",
+        pad="0.3",
+    )
+    graph.attr("node", fontname="Arial", fontsize="9", style="filled")
+    graph.attr("edge", fontname="Arial", fontsize="8", color="#555555")
+
+    component_order = []
+    for vertex, kind in vertices:
+        if kind in {"s", "d"} and vertex not in component_order:
+            component_order.append(vertex)
+
+    node_ids = {}
+    group_number = 0
+    group_numbers_by_type = {"c": 0, "t": 0}
+    for index, (vertex, kind) in enumerate(vertices):
+        node_id = f"v{index}"
+        node_ids[(index, kind)] = node_id
+
+        if kind in {"c", "t"}:
+            if group_labels_by_type:
+                group_numbers_by_type[kind] += 1
+                label = f"{kind.upper()}{group_numbers_by_type[kind]}"
+            else:
+                group_number += 1
+                label = f"{group_label}{group_number}"
+            bag_labels = []
+            for bag_index, bag in enumerate(vertex, 1):
+                elements = fill(
+                    ", ".join(str(element) for element in bag),
+                    width=38,
+                    subsequent_indent="    ",
+                    break_long_words=False,
+                    break_on_hyphens=False,
+                )
+                bag_labels.append(f"B{bag_index}: {{{elements}}}")
+            graph.node(
+                node_id,
+                label=(
+                    label
+                    + "\n"
+                    + "\n".join(bag_labels)
+                ),
+                tooltip="Groupe: " + "; ".join(
+                    bag_labels
+                    + [
+                        f"{index}: {names[index]}"
+                        for bag in vertex
+                        for index in bag
+                    ]
+                    if names is not None
+                    else bag_labels
+                ),
+                shape="hexagon",
+                fillcolor="#FCE4EC" if kind == "t" else "#DCEBFA",
+                color="#C2185B" if kind == "t" else "#356A9A",
+                penwidth="1.4",
+            )
+        else:
+            component_number = component_order.index(vertex) + 1
+            element_names = fill(
+                ", ".join(str(element) for element in vertex),
+                width=38,
+                subsequent_indent="  ",
+                break_long_words=False,
+                break_on_hyphens=False,
+            )
+            graph.node(
+                node_id,
+                label=(
+                    f"{kind.upper()}{component_number}"
+                    + f"\n{{{element_names}}}"
+                ),
+                tooltip=(
+                    f"{kind} component: {element_names}; "
+                    + "; ".join(f"{index}: {names[index]}" for index in vertex)
+                    if names is not None
+                    else f"{kind} component: {element_names}"
+                ),
+                shape="ellipse",
+                fillcolor="#E7F3E8" if kind == "s" else "#FFF0D6",
+                color="#4F8052" if kind == "s" else "#A56A16",
+                peripheries="2" if kind == "d" else "1",
+                penwidth="1.4",
+            )
+
+    def node_id_for(vertex):
+        for index, existing in enumerate(vertices):
+            if existing == vertex:
+                return node_ids[(index, vertex[1])]
+        raise ValueError(f"Edge refers to an unknown graph vertex: {vertex!r}")
+
+    for clique_vertex, component_vertex, kind in edges:
+        source = node_id_for(clique_vertex)
+        target = node_id_for(component_vertex)
+        if kind == "s":
+            graph.edge(source, target, xlabel="s")
+        elif kind == "d":
+            graph.edge(source, target, xlabel="d")
+            graph.edge(source, target)
+        else:
+            raise ValueError(f"Unknown edge kind: {kind!r}")
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    return graph.render(
+        filename=str(output_path.with_suffix("")),
+        cleanup=True,
+    )
+
+def _graph_json_document(vertices, edges):
+    """Convert one in-memory graph to its JSON representation."""
+
+    def vertex_key(vertex):
+        elements, kind = vertex
+        if kind in {"c", "t"}:
+            bags = tuple(
+                sorted({tuple(sorted(set(bag))) for bag in elements})
+            )
+            return kind, bags
+        return kind, tuple(elements)
+
+    vertex_ids = {
+        vertex_key(vertex): f"v{index}"
+        for index, vertex in enumerate(vertices)
+    }
+    json_vertices = []
+    for vertex in vertices:
+        elements, kind = vertex
+        record = {
+            "id": vertex_ids[vertex_key(vertex)],
+            "type": kind,
+        }
+        if kind in {"c", "t"}:
+            record["bags"] = [
+                list(bag)
+                for bag in sorted(
+                    {tuple(sorted(set(bag))) for bag in elements}
+                )
+            ]
+        else:
+            record["elements"] = list(elements)
+        json_vertices.append(record)
+
+    json_edges = [
+        {
+            "source": vertex_ids[vertex_key(source)],
+            "target": vertex_ids[vertex_key(target)],
+            "type": kind,
+        }
+        for source, target, kind in edges
+    ]
+    return {"vertices": json_vertices, "edges": json_edges}
+
+def export_graphs_json(
+    vertices,
+    edges,
+    output_path,
+):
+    """Write the joined graph as one JSON document."""
+    document = {"graph_C_T": _graph_json_document(vertices, edges)}
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+        json.dumps(document, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return output_path
+
+def _decode_graph_json(graph_document):
+    if (
+        not isinstance(graph_document, dict)
+        or not isinstance(graph_document.get("vertices"), list)
+        or not isinstance(graph_document.get("edges"), list)
+    ):
+        raise ValueError("Each graph must contain 'vertices' and 'edges' lists")
+
+    vertices = []
+    vertices_by_id = {}
+    for record in graph_document["vertices"]:
+        if not isinstance(record, dict):
+            raise ValueError("Each vertex must be a JSON object")
+        identifier = record.get("id")
+        kind = record.get("type")
+        if not isinstance(identifier, str) or identifier in vertices_by_id:
+            raise ValueError("Vertex IDs must be unique strings")
+        if kind in {"c", "t"}:
+            bags = record.get("bags")
+            if not isinstance(bags, list):
+                raise ValueError("Group vertices must contain a 'bags' list")
+            elements = [
+                sorted(set(bag))
+                for bag in bags
+                if isinstance(bag, list)
+                and all(type(element) is int for element in bag)
+            ]
+            if len(elements) != len(bags):
+                raise ValueError("Each bag must contain integer indices")
+            vertex = (elements, kind)
+        elif kind in {"s", "d"}:
+            elements = record.get("elements")
+            if (
+                not isinstance(elements, list)
+                or any(type(element) is not int for element in elements)
+            ):
+                raise ValueError("Component vertices must contain integer elements")
+            vertex = (elements, kind)
+        else:
+            raise ValueError(f"Unknown vertex type: {kind!r}")
+        vertices.append(vertex)
+        vertices_by_id[identifier] = vertex
+
+    edges = []
+    for record in graph_document["edges"]:
+        if not isinstance(record, dict):
+            raise ValueError("Each edge must be a JSON object")
+        source = vertices_by_id.get(record.get("source"))
+        target = vertices_by_id.get(record.get("target"))
+        kind = record.get("type")
+        if source is None or target is None or kind not in {"s", "d"}:
+            raise ValueError("Edges must reference known vertices and use type s or d")
+        edges.append((source, target, kind))
+    return vertices, edges
+
+def load_graphs_json(path):
+    """Read the joined C/T graph."""
+    document = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(document, dict) or "graph_C_T" not in document:
+        raise ValueError("JSON must contain 'graph_C_T'")
+    return {"graph_C_T": _decode_graph_json(document["graph_C_T"])}

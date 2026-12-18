@@ -65,6 +65,19 @@ def test_part_builds_T_bags_from_interval_bag_matrix():
     assert part((0, 1), M_inter, M_bag=M_bag) == [[0], [1], [2]]
 
 
+def test_part_skips_empty_endpoint_bags_and_uses_diagonal_bags():
+    M_inter = [
+        [[0], [0, 1, 2], [0, 1, 2]],
+        [[0, 1, 2], [1], [0, 1, 2]],
+        [[0, 1, 2], [0, 1, 2], [2]],
+    ]
+    M_bag = [[[] for _ in range(3)] for _ in range(3)]
+    for element in range(3):
+        M_bag[element][element] = [element]
+
+    assert part((0, 1), M_inter, M_bag=M_bag) == [[0], [1], [2]]
+
+
 def test_T_graph_uses_t_group_vertices_and_double_incidence():
     groups = [((0, 1), (2,))]
     components = [[0, 1, 2], [3]]

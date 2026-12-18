@@ -175,7 +175,6 @@
       {
         "id": "v11",
         "type": "d",
-        "age": 3,
         "elements": [
           0,
           2,
@@ -189,7 +188,6 @@
       {
         "id": "v12",
         "type": "d",
-        "age": 0,
         "elements": [
           1,
           4
@@ -198,7 +196,6 @@
       {
         "id": "v13",
         "type": "s",
-        "age": 0,
         "elements": [
           7
         ]
@@ -206,7 +203,6 @@
       {
         "id": "v14",
         "type": "s",
-        "age": 0,
         "elements": [
           8
         ]
@@ -214,7 +210,6 @@
       {
         "id": "v15",
         "type": "s",
-        "age": 0,
         "elements": [
           9
         ]

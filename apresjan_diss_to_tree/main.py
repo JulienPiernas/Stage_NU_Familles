@@ -20,7 +20,6 @@ from render_graph import (
     collect_graph_bags,
     find_bag_ages,
     find_group_module_ages,
-    component_first_connected_ages,
     collect_graph_group_unions,
     graph_vertex_ages)
 
@@ -29,7 +28,7 @@ from render_graph import (
 
 def main():
     project_dir = PROJECT_DIR
-    matrix_path = project_dir / "in" / "exemple.mat"
+    matrix_path = project_dir / "in" / "henley.mat"
     names, dissimilarities = load_dissimilarity_matrix(matrix_path)
     dataset_name = matrix_path.stem
 
@@ -51,21 +50,11 @@ def main():
         fermetures_transitives,
         collect_graph_group_unions(final_state),
     )
-    component_ages_C = component_first_connected_ages(
-        final_state["components_C"],
-        [
-            bag
-            for group in final_state["cliques"]
-            for bag in group
-        ],
-        bag_ages,
-    )
     vertices_joined = final_state["vertices_C_T"]
     edges_joined = final_state["edges_C_T"]
     ages_joined = graph_vertex_ages(
         vertices_joined,
         bag_ages,
-        component_ages_C,
         group_module_ages,
     )
 

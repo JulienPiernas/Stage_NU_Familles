@@ -4,7 +4,6 @@
       {
         "id": "v0",
         "type": "c",
-        "age": null,
         "bags": [
           [
             0
@@ -17,7 +16,6 @@
       {
         "id": "v1",
         "type": "c",
-        "age": null,
         "bags": [
           [
             1
@@ -48,7 +46,6 @@
       {
         "id": "v2",
         "type": "c",
-        "age": null,
         "bags": [
           [
             1,
@@ -62,7 +59,6 @@
       {
         "id": "v3",
         "type": "c",
-        "age": null,
         "bags": [
           [
             5
@@ -75,7 +71,6 @@
       {
         "id": "v4",
         "type": "c",
-        "age": null,
         "bags": [
           [
             7
@@ -88,7 +83,6 @@
       {
         "id": "v5",
         "type": "c",
-        "age": null,
         "bags": [
           [
             8
@@ -101,7 +95,6 @@
       {
         "id": "v6",
         "type": "c",
-        "age": null,
         "bags": [
           [
             9
@@ -114,7 +107,6 @@
       {
         "id": "v7",
         "type": "c",
-        "age": null,
         "bags": [
           [
             10
@@ -127,7 +119,6 @@
       {
         "id": "v8",
         "type": "c",
-        "age": null,
         "bags": [
           [
             11
@@ -140,7 +131,6 @@
       {
         "id": "v9",
         "type": "c",
-        "age": null,
         "bags": [
           [
             12
@@ -153,7 +143,6 @@
       {
         "id": "v10",
         "type": "c",
-        "age": null,
         "bags": [
           [
             14
@@ -166,7 +155,6 @@
       {
         "id": "v11",
         "type": "c",
-        "age": null,
         "bags": [
           [
             15
@@ -179,7 +167,6 @@
       {
         "id": "v12",
         "type": "c",
-        "age": null,
         "bags": [
           [
             16
@@ -192,7 +179,6 @@
       {
         "id": "v13",
         "type": "c",
-        "age": null,
         "bags": [
           [
             16,
@@ -206,7 +192,6 @@
       {
         "id": "v14",
         "type": "c",
-        "age": null,
         "bags": [
           [
             16
@@ -219,7 +204,6 @@
       {
         "id": "v15",
         "type": "c",
-        "age": null,
         "bags": [
           [
             16
@@ -232,7 +216,6 @@
       {
         "id": "v16",
         "type": "s",
-        "age": 0,
         "elements": [
           0
         ]
@@ -240,7 +223,6 @@
       {
         "id": "v17",
         "type": "d",
-        "age": null,
         "elements": [
           1,
           13
@@ -249,7 +231,6 @@
       {
         "id": "v18",
         "type": "s",
-        "age": 0,
         "elements": [
           2
         ]
@@ -257,7 +238,6 @@
       {
         "id": "v19",
         "type": "s",
-        "age": 0,
         "elements": [
           3
         ]
@@ -265,7 +245,6 @@
       {
         "id": "v20",
         "type": "s",
-        "age": 0,
         "elements": [
           4
         ]
@@ -273,7 +252,6 @@
       {
         "id": "v21",
         "type": "s",
-        "age": 0,
         "elements": [
           5
         ]
@@ -281,7 +259,6 @@
       {
         "id": "v22",
         "type": "s",
-        "age": 0,
         "elements": [
           6
         ]
@@ -289,7 +266,6 @@
       {
         "id": "v23",
         "type": "s",
-        "age": 0,
         "elements": [
           7
         ]
@@ -297,7 +273,6 @@
       {
         "id": "v24",
         "type": "s",
-        "age": 0,
         "elements": [
           8
         ]
@@ -305,7 +280,6 @@
       {
         "id": "v25",
         "type": "s",
-        "age": 0,
         "elements": [
           9
         ]
@@ -313,7 +287,6 @@
       {
         "id": "v26",
         "type": "s",
-        "age": 0,
         "elements": [
           10
         ]
@@ -321,7 +294,6 @@
       {
         "id": "v27",
         "type": "s",
-        "age": 0,
         "elements": [
           11
         ]
@@ -329,7 +301,6 @@
       {
         "id": "v28",
         "type": "s",
-        "age": 0,
         "elements": [
           12
         ]
@@ -337,7 +308,6 @@
       {
         "id": "v29",
         "type": "s",
-        "age": 0,
         "elements": [
           14
         ]
@@ -345,7 +315,6 @@
       {
         "id": "v30",
         "type": "s",
-        "age": 0,
         "elements": [
           15
         ]
@@ -353,7 +322,6 @@
       {
         "id": "v31",
         "type": "d",
-        "age": null,
         "elements": [
           16,
           19
@@ -362,7 +330,6 @@
       {
         "id": "v32",
         "type": "s",
-        "age": 0,
         "elements": [
           17
         ]
@@ -370,7 +337,6 @@
       {
         "id": "v33",
         "type": "s",
-        "age": 0,
         "elements": [
           18
         ]
@@ -378,7 +344,6 @@
       {
         "id": "v34",
         "type": "s",
-        "age": 0,
         "elements": [
           20
         ]
@@ -386,7 +351,6 @@
       {
         "id": "v35",
         "type": "s",
-        "age": 0,
         "elements": [
           21
         ]
@@ -394,7 +358,6 @@
       {
         "id": "v36",
         "type": "s",
-        "age": 0,
         "elements": [
           22
         ]

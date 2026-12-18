@@ -117,77 +117,12 @@ def find_bag_ages(relations, final_bags):
     }
 
 
-def component_first_connected_ages(components, hyperedges, bag_ages):
-    """Get first-connectivity stages from final hyperedges and their bag ages."""
-    component_ages = {}
-
-    for component in components:
-        component_key = tuple(sorted(component))
-        if len(component) <= 1:
-            component_ages[component_key] = 0
-            continue
-
-        members = set(component)
-        parent = {element: element for element in component}
-        rank = {element: 0 for element in component}
-
-        def find(element):
-            while parent[element] != element:
-                parent[element] = parent[parent[element]]
-                element = parent[element]
-            return element
-
-        def union(first, second):
-            root_first = find(first)
-            root_second = find(second)
-            if root_first == root_second:
-                return
-            if rank[root_first] < rank[root_second]:
-                root_first, root_second = root_second, root_first
-            parent[root_second] = root_first
-            if rank[root_first] == rank[root_second]:
-                rank[root_first] += 1
-
-        component_edges = {
-            bag_age_key(edge)
-            for edge in hyperedges
-            if set(edge) <= members
-        }
-        if any(bag_ages[edge] is None for edge in component_edges):
-            component_ages[component_key] = None
-            continue
-
-        edges = sorted(
-            (bag_ages[edge], edge)
-            for edge in component_edges
-        )
-        connected_age = None
-        for a, edge in edges:
-            if edge:
-                first = edge[0]
-                for element in edge[1:]:
-                    union(first, element)
-            if len({find(element) for element in component}) == 1:
-                connected_age = a
-                break
-
-        if connected_age is None:
-            raise ValueError(
-                f"Final component {list(component_key)} is not connected "
-                "by its final hyperedges"
-            )
-        component_ages[component_key] = connected_age
-
-    return component_ages
-
-
 def graph_vertex_ages(
     vertices,
     bag_ages,
-    component_ages,
     group_module_ages=None,
 ):
-    """Set group ages to their union module age and component ages to connectivity."""
+    """Return ages for group vertices only; component vertices are not dated."""
     ages = {}
     for vertex in vertices:
         elements, kind = vertex
@@ -209,10 +144,6 @@ def graph_vertex_ages(
                     if all(age is not None for age in bag_ages_for_vertex)
                     else None
                 )
-        else:
-            ages[vertex_age_key(vertex)] = component_ages[
-                tuple(sorted(elements))
-            ]
     return ages
 
 
@@ -332,7 +263,6 @@ def render_graph_C(
             )
         else:
             component_number = component_order.index(vertex) + 1
-            age = ages.get(vertex_age_key((vertex, kind))) if ages is not None else None
             element_names = fill(
                 ", ".join(str(element) for element in vertex),
                 width=38,
@@ -344,13 +274,6 @@ def render_graph_C(
                 node_id,
                 label=(
                     f"{kind.upper()}{component_number}"
-                    + (
-                        f"\nÂge: {age}"
-                        if age is not None
-                        else "\nÂge: indéterminé"
-                        if ages is not None
-                        else ""
-                    )
                     + f"\n{{{element_names}}}"
                 ),
                 tooltip=(
@@ -414,7 +337,7 @@ def _graph_json_document(vertices, edges, ages=None):
             "id": vertex_ids[vertex_key(vertex)],
             "type": kind,
         }
-        if ages is not None:
+        if ages is not None and kind in {"c", "t"}:
             record["age"] = ages.get(vertex_age_key(vertex))
         if kind in {"c", "t"}:
             record["bags"] = [
